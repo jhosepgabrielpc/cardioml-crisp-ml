@@ -1,0 +1,571 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioML | Apoyo a la Decisión Clínica con CRISP-ML(Q)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- BARRA DE NAVEGACIÓN FIJA -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#inicio" class="flex items-center gap-2 font-bold text-lg text-blue-700">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white text-sm">ML</span>
+                    <span>CardioML</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#inicio" class="hover:text-blue-600 transition">Inicio</a>
+                    <a href="#problema" class="hover:text-blue-600 transition">1. Problema y datos</a>
+                    <a href="#preparacion" class="hover:text-blue-600 transition">2. Preparación</a>
+                    <a href="#modelo" class="hover:text-blue-600 transition">3. Modelo</a>
+                    <a href="#evaluacion" class="hover:text-blue-600 transition">4. Evaluación</a>
+                    <a href="#probar" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition">5. Probar modelo</a>
+                    <a href="#monitoreo" class="hover:text-blue-600 transition">6. Monitoreo</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- SECCIÓN: INICIO -->
+        <section id="inicio" class="bg-gradient-to-br from-blue-700 via-blue-800 to-slate-900 rounded-2xl p-8 sm:p-12 text-white shadow-lg">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-500/30 border border-blue-300/30 text-xs font-semibold tracking-wider uppercase mb-4">
+                    Tecnologías Emergentes I · Metodología CRISP-ML(Q)
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                    CardioML: Priorización de Derivación Cardiológica
+                </h1>
+                <p class="text-lg text-blue-100 leading-relaxed mb-6">
+                    Sistema de apoyo a la toma de decisiones clínicas basado en Machine Learning para identificar qué pacientes requieren derivación prioritaria a una evaluación cardiológica especializada.
+                </p>
+                <div class="bg-white/10 border border-white/20 rounded-xl p-4 mb-6">
+                    <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold mb-1">Integrante(s) del Equipo</p>
+                    <p class="font-medium text-white">Jhosep Gabriel Peña Callisaya</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#probar" class="px-5 py-2.5 rounded-xl bg-white text-blue-800 font-semibold text-sm hover:bg-blue-50 transition shadow">
+                        Ir a Probar el Modelo
+                    </a>
+                    <a href="#problema" class="px-5 py-2.5 rounded-xl bg-blue-600/40 border border-white/30 text-white font-semibold text-sm hover:bg-blue-600/60 transition">
+                        Ver Metodología CRISP-ML(Q)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 1: PROBLEMA Y DATOS -->
+        <section id="problema" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 1 de CRISP-ML(Q)</p>
+                <h2 class="text-2xl font-bold text-slate-900">Comprensión del negocio y de los datos</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-900 mb-2">Decisión que se apoya</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Determinar <strong>a qué pacientes derivar con prioridad a una evaluación cardiológica especializada</strong> a partir de sus indicadores clínicos básicos, optimizando los tiempos de atención médica.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-900 mb-2">Criterio de éxito medible</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Alcanzar al menos un <strong>80 % de exactitud (Accuracy)</strong> y una <strong>sensibilidad (Recall) superior al 80 %</strong> sobre datos de prueba no vistos, priorizando minimizar los falsos negativos.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-slate-900 mb-2">Conjunto de datos</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Heart Disease Dataset (Cleveland)</strong> del repositorio público <em>UCI Machine Learning Repository</em>. Contiene <strong>{{ metricas.total_filas }} registros</strong> de pacientes y <strong>14 columnas</strong> (13 variables predictoras y 1 variable objetivo binaria).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabla de variables -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-slate-200 bg-slate-50">
+                    <h3 class="font-bold text-slate-900 text-sm">Diccionario de variables del conjunto de datos</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+                            <tr>
+                                <th class="px-6 py-3">Variable</th>
+                                <th class="px-6 py-3">Significado clínico</th>
+                                <th class="px-6 py-3">Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-600">
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">age</td><td class="px-6 py-2.5">Edad del paciente en años</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">sex</td><td class="px-6 py-2.5">Sexo biológico (1 = Masculino, 0 = Femenino)</td><td class="px-6 py-2.5">Binaria</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">cp</td><td class="px-6 py-2.5">Tipo de dolor en el pecho (1: Angina típica, 2: Atípica, 3: No anginoso, 4: Asintomático)</td><td class="px-6 py-2.5">Categórica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">trestbps</td><td class="px-6 py-2.5">Presión arterial en reposo (mm Hg)</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">chol</td><td class="px-6 py-2.5">Colesterol sérico (mg/dl)</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">fbs</td><td class="px-6 py-2.5">Glucemia en ayunas &gt; 120 mg/dl (1 = Sí, 0 = No)</td><td class="px-6 py-2.5">Binaria</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">restecg</td><td class="px-6 py-2.5">Resultados del electrocardiograma en reposo (0: Normal, 1: Anomalía ST-T, 2: Hipertrofia)</td><td class="px-6 py-2.5">Categórica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">thalach</td><td class="px-6 py-2.5">Frecuencia cardíaca máxima alcanzada</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">exang</td><td class="px-6 py-2.5">Angina inducida por ejercicio (1 = Sí, 0 = No)</td><td class="px-6 py-2.5">Binaria</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">oldpeak</td><td class="px-6 py-2.5">Depresión del segmento ST inducida por el ejercicio respecto al reposo</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">slope</td><td class="px-6 py-2.5">Pendiente del segmento ST en el pico de ejercicio (1: Ascendente, 2: Plana, 3: Descendente)</td><td class="px-6 py-2.5">Categórica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">ca</td><td class="px-6 py-2.5">Número de vasos principales coloreados por fluoroscopía (0 a 3)</td><td class="px-6 py-2.5">Numérica</td></tr>
+                            <tr><td class="px-6 py-2.5 font-mono font-semibold text-slate-900">thal</td><td class="px-6 py-2.5">Resultado de prueba de talio (3: Normal, 6: Defecto fijo, 7: Defecto reversible)</td><td class="px-6 py-2.5">Categórica</td></tr>
+                            <tr class="bg-blue-50/70"><td class="px-6 py-2.5 font-mono font-bold text-blue-800">target</td><td class="px-6 py-2.5 font-semibold text-blue-900">Variable objetivo: Presencia de enfermedad cardíaca (0 = No, 1 = Sí)</td><td class="px-6 py-2.5 font-semibold text-blue-900">Objetivo</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Control de Calidad Q1 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q1)</span>
+                <p class="text-sm text-emerald-900">
+                    Se verificó que el conjunto de datos proviene de una fuente médica reconocida (UCI), cuenta con 303 registros balanceados (54.13 % sin enfermedad y 45.87 % con enfermedad) y contiene las 13 variables clínicas necesarias para apoyar la decisión de derivación prioritaria.
+                </p>
+            </div>
+        </section>
+
+        <!-- FASE 2: PREPARACIÓN DE LOS DATOS -->
+        <section id="preparacion" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 2 de CRISP-ML(Q)</p>
+                <h2 class="text-2xl font-bold text-slate-900">Preparación de los datos</h2>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <ul class="space-y-4 text-sm text-slate-700">
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                        <div><strong>Binarización de la variable objetivo:</strong> Se agruparon los niveles de severidad 1, 2, 3 y 4 en la clase 1 (presencia de enfermedad) para alinear el modelo con la decisión binaria de derivación.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                        <div><strong>División estratificada entrenamiento/prueba (80 % / 20 %):</strong> Se separaron {{ metricas.train_filas }} registros para entrenamiento y {{ metricas.test_filas }} para prueba manteniendo la proporción de clases y evitando fuga de datos.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                        <div><strong>Imputación de datos faltantes (6 valores nulos en <code>ca</code> y <code>thal</code>):</strong> Se imputaron con la mediana en variables numéricas y la moda en categóricas dentro del pipeline para no perder registros clínicos valiosos.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                        <div><strong>Codificación One-Hot Encoding:</strong> Se transformaron las variables categóricas (<code>cp</code>, <code>restecg</code>, <code>slope</code>, <code>thal</code>) en columnas binarias para evitar que el modelo asuma un orden numérico inexistente.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+                        <div><strong>Escalado estándar (StandardScaler):</strong> Se estandarizaron las variables numéricas (media 0, desviación 1) para que magnitudes grandes como el colesterol no dominen sobre otras variables en la Regresión Logística.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Control de Calidad Q2 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q2)</span>
+                <p class="text-sm text-emerald-900">
+                    Se verificó mediante código que tras el preprocesamiento quedan <strong>0 valores faltantes</strong>, que las transformaciones se ajustaron únicamente sobre el conjunto de entrenamiento y que la variable objetivo (<code>target</code>) no se incluye como entrada.
+                </p>
+            </div>
+        </section>
+
+        <!-- FASE 3: MODELADO -->
+        <section id="modelo" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 3 de CRISP-ML(Q)</p>
+                <h2 class="text-2xl font-bold text-slate-900">Modelado</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-900">Algoritmo elegido: Regresión Logística</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Se seleccionó <strong>Regresión Logística (Logistic Regression)</strong> porque es un algoritmo supervisado de clasificación binaria ampliamente validado en medicina: ofrece probabilidades bien calibradas (de 0 % a 100 %), alta interpretabilidad clínica y bajo riesgo de sobreajuste en datasets médicos de tamaño moderado.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <h3 class="font-bold text-slate-900">Parámetros principales utilizados</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">C = 1.0</code> — Regularización L2 estándar para prevenir sobreajuste.</li>
+                        <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">solver = 'lbfgs'</code> — Optimizador eficiente y estable para clasificación binaria.</li>
+                        <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">max_iter = 1000</code> — Límite holgado para garantizar convergencia completa.</li>
+                        <li><code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">random_state = 42</code> — Semilla fija para reproducibilidad exacta.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Control de Calidad Q3 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q3)</span>
+                <p class="text-sm text-emerald-900">
+                    Se fijó la semilla aleatoria (<code>random_state=42</code>) tanto en la división de datos como en el entrenamiento del modelo y se encapsuló todo en un único <code>Pipeline</code> de Scikit-Learn para garantizar resultados reproducibles.
+                </p>
+            </div>
+        </section>
+
+        <!-- FASE 4: EVALUACIÓN -->
+        <section id="evaluacion" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 4 de CRISP-ML(Q)</p>
+                <h2 class="text-2xl font-bold text-slate-900">Evaluación del modelo</h2>
+            </div>
+
+            <!-- Tarjetas de métricas -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="bg-white p-4 rounded-xl border-2 border-blue-500 shadow-sm text-center">
+                    <p class="text-xs uppercase font-bold text-blue-600">Accuracy (Principal)</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ metricas.accuracy }}%</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border-2 border-emerald-500 shadow-sm text-center">
+                    <p class="text-xs uppercase font-bold text-emerald-600">Recall (Sensibilidad)</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ metricas.recall }}%</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs uppercase font-bold text-slate-500">Precisión</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{ metricas.precision }}%</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                    <p class="text-xs uppercase font-bold text-slate-500">F1-Score</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{ metricas.f1_score }}%</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center col-span-2 md:col-span-1">
+                    <p class="text-xs uppercase font-bold text-slate-500">ROC-AUC</p>
+                    <p class="text-2xl font-bold text-slate-900 mt-1">{{ metricas.roc_auc }}%</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 items-center bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <div class="flex justify-center">
+                    <img src="{{ url_for('static', filename='images/matriz_confusion.png') }}" alt="Matriz de Confusión" class="max-w-full h-auto rounded-lg border border-slate-100">
+                </div>
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                        ✓ Criterio de éxito CUMPLIDO
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Análisis de resultados en prueba ({{ metricas.test_filas }} pacientes)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        El modelo alcanzó una <strong>exactitud del {{ metricas.accuracy }} %</strong> y una <strong>sensibilidad (Recall) del {{ metricas.recall }} %</strong>, superando ampliamente el umbral mínimo del 80 % planteado en la Fase 1.
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        De los 28 pacientes con enfermedad cardíaca real en el conjunto de prueba, el modelo identificó correctamente a <strong>{{ metricas.matriz_confusion.vp }} casos (Verdaderos Positivos)</strong> y solo dejó pasar <strong>{{ metricas.matriz_confusion.fn }} casos (Falsos Negativos)</strong>, lo cual es fundamental en un entorno de triaje médico.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Control de Calidad Q4 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q4)</span>
+                <p class="text-sm text-emerald-900">
+                    El modelo fue evaluado estrictamente con el 20 % de datos ({{ metricas.test_filas }} pacientes) que fueron separados antes del entrenamiento y que el algoritmo nunca vio durante su ajuste.
+                </p>
+            </div>
+        </section>
+
+        <!-- FASE 5: DESPLIEGUE - PROBAR EL MODELO (SECCIÓN EXPERIMENTAL) -->
+        <section id="probar" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 5 de CRISP-ML(Q) · Sección Experimental</p>
+                <h2 class="text-2xl font-bold text-slate-900">Probar el modelo en tiempo real</h2>
+            </div>
+
+            <!-- Casos de prueba precargados -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">Casos de prueba precargados (haz clic para cargar y calcular automáticamente)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Tres perfiles clínicos distintos que demuestran cómo el modelo varía su probabilidad y recomendación:</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button type="button" onclick="cargarCaso('caso_bajo')" class="text-left p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 transition group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-emerald-800 text-sm">Caso 1: Riesgo Bajo</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900">~1.45%</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Mujer de 38 años, presión y colesterol normales, sin angina por ejercicio y buena frecuencia cardíaca.</p>
+                    </button>
+
+                    <button type="button" onclick="cargarCaso('caso_moderado')" class="text-left p-4 rounded-xl border border-amber-200 bg-amber-50/60 hover:bg-amber-100/70 transition group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-amber-800 text-sm">Caso 2: Riesgo Moderado</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200 text-amber-900">~47.46%</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Hombre de 56 años, colesterol y presión levemente elevados, dolor asintomático sin vasos obstruidos.</p>
+                    </button>
+
+                    <button type="button" onclick="cargarCaso('caso_alto')" class="text-left p-4 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-100/70 transition group">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-red-800 text-sm">Caso 3: Riesgo Alto</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-200 text-red-900">~99.81%</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Hombre de 65 años, presión alta, angina por ejercicio, depresión ST alta y 2 vasos comprometidos.</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulario + Panel de Respuesta y Recomendación -->
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Formulario de ingreso (7 columnas) -->
+                <form id="formPrediccion" class="lg:col-span-7 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-5">
+                    <h3 class="font-bold text-slate-900 border-b border-slate-100 pb-2">1. Ingreso de datos clínicos del paciente</h3>
+
+                    <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Edad (años)</label>
+                            <input type="number" id="age" name="age" value="55" min="18" max="100" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Sexo</label>
+                            <select id="sex" name="sex" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="1">Masculino (1)</option>
+                                <option value="0">Femenino (0)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block font-semibold text-slate-700 mb-1">Tipo de dolor en el pecho (cp)</label>
+                            <select id="cp" name="cp" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="1">1 - Angina típica</option>
+                                <option value="2">2 - Angina atípica</option>
+                                <option value="3">3 - Dolor no anginoso</option>
+                                <option value="4" selected>4 - Asintomático</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Presión en reposo (mm Hg)</label>
+                            <input type="number" id="trestbps" name="trestbps" value="130" min="80" max="220" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Colesterol sérico (mg/dl)</label>
+                            <input type="number" id="chol" name="chol" value="230" min="100" max="600" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Glucemia &gt; 120 mg/dl (fbs)</label>
+                            <select id="fbs" name="fbs" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="0">No (0)</option>
+                                <option value="1">Sí (1)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">ECG en reposo (restecg)</label>
+                            <select id="restecg" name="restecg" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="0">0 - Normal</option>
+                                <option value="1">1 - Anomalía onda ST-T</option>
+                                <option value="2">2 - Hipertrofia ventricular</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Frecuencia cardíaca máx. (thalach)</label>
+                            <input type="number" id="thalach" name="thalach" value="150" min="60" max="220" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Angina por ejercicio (exang)</label>
+                            <select id="exang" name="exang" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="0">No (0)</option>
+                                <option value="1">Sí (1)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Depresión ST (oldpeak)</label>
+                            <input type="number" step="0.1" id="oldpeak" name="oldpeak" value="1.0" min="0" max="7" required class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Pendiente ST (slope)</label>
+                            <select id="slope" name="slope" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="1">1 - Ascendente</option>
+                                <option value="2" selected>2 - Plana</option>
+                                <option value="3">3 - Descendente</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Vasos coloreados (ca: 0 a 3)</label>
+                            <select id="ca" name="ca" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="0">0 vasos</option>
+                                <option value="1">1 vaso</option>
+                                <option value="2">2 vasos</option>
+                                <option value="3">3 vasos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-semibold text-slate-700 mb-1">Prueba de talio (thal)</label>
+                            <select id="thal" name="thal" class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <option value="3">3 - Normal</option>
+                                <option value="6">6 - Defecto fijo</option>
+                                <option value="7">7 - Defecto reversible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnCalcular" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition">
+                        Calcular Riesgo y Generar Recomendación
+                    </button>
+                </form>
+
+                <!-- Resultados del modelo (5 columnas) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Respuesta del modelo -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-slate-900 border-b border-slate-100 pb-2">2. Respuesta del modelo</h3>
+                        <div id="estadoInicial" class="text-sm text-slate-500 py-4 text-center">
+                            Selecciona uno de los <strong>3 casos de prueba</strong> o ingresa datos y presiona <strong>Calcular</strong>.
+                        </div>
+                        <div id="panelResultado" class="hidden space-y-4">
+                            <div class="flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs uppercase font-semibold text-slate-500">Probabilidad de riesgo cardíaco</p>
+                                    <p id="resProbabilidad" class="text-4xl font-extrabold text-slate-900 mt-1">0%</p>
+                                </div>
+                                <span id="resBadgeNivel" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                                <div id="resBarra" class="h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                <strong>Clase predicha por el modelo:</strong> <span id="resClase" class="font-semibold"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Recomendación concreta -->
+                    <div id="cajaRecomendacion" class="bg-blue-50 border border-blue-200 p-6 rounded-xl shadow-sm space-y-2">
+                        <h3 class="font-bold text-blue-900 text-sm uppercase tracking-wider">3. Recomendación para la toma de decisiones</h3>
+                        <p id="recAccion" class="text-base font-bold text-slate-900">En espera de evaluación...</p>
+                        <p id="recDetalle" class="text-sm text-slate-700 leading-relaxed">
+                            El resultado del modelo se traducirá aquí en una acción concreta de derivación clínica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control de Calidad Q5 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q5)</span>
+                <p class="text-sm text-emerald-900">
+                    Se verificó que los 3 casos de prueba precargados producen exactamente las mismas probabilidades en este sitio web (<strong>1.45 %</strong>, <strong>47.46 %</strong> y <strong>99.81 %</strong>) que en el entorno de entrenamiento en Python.
+                </p>
+            </div>
+        </section>
+
+        <!-- FASE 6: MONITOREO Y MANTENIMIENTO -->
+        <section id="monitoreo" class="scroll-mt-20 space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Fase 6 de CRISP-ML(Q)</p>
+                <h2 class="text-2xl font-bold text-slate-900">Monitoreo y mantenimiento</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-slate-900">¿Qué podría cambiar con el tiempo?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Puede producirse <strong>desviación de datos (Data Drift)</strong> por cambios demográficos en la población atendida (por ejemplo, pacientes locales en Bolivia frente a la cohorte original de Cleveland), nuevos equipos de medición o cambios en los criterios clínicos de diagnóstico.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-slate-900">Señal para reentrenar el modelo</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Si al auditar mensualmente los diagnósticos confirmados por cardiólogos la <strong>sensibilidad (Recall) cae por debajo del 80 %</strong> o la <strong>exactitud (Accuracy) baja del 78 %</strong> durante dos meses consecutivos, se activará el reentrenamiento con datos locales actualizados.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <h3 class="font-bold text-slate-900">Riesgo ético y de mal uso</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        El principal riesgo es la <strong>automatización excesiva</strong>: usar la predicción como diagnóstico definitivo en lugar de herramienta de apoyo. Un falso negativo podría retrasar una atención urgente; por ello, la decisión final siempre corresponde al profesional médico.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Control de Calidad Q6 -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-bold shrink-0">Control de Calidad (Q6)</span>
+                <p class="text-sm text-emerald-900">
+                    Se definió explícitamente el indicador de vigilancia clínica (<strong>Recall mensual</strong>) y el umbral objetivo de activación de reentrenamiento (<strong>&lt; 80 %</strong>), junto con la salvaguarda ética de supervisión humana obligatoria.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-6 mt-16 text-xs">
+        <p>CardioML · Proyecto Final de Tecnologías Emergentes I · Metodología CRISP-ML(Q)</p>
+    </footer>
+
+    <!-- LÓGICA INTERACTIVA PARA CONECTAR CON /predict -->
+    <script>
+        const CASOS_PRUEBA = {{ metricas.casos_prueba | tojson }};
+
+        function cargarCaso(clave) {
+            const caso = CASOS_PRUEBA[clave];
+            if (!caso) return;
+            for (const [campo, valor] of Object.entries(caso.datos)) {
+                const el = document.getElementById(campo);
+                if (el) el.value = valor;
+            }
+            ejecutarPrediccion();
+        }
+
+        async function ejecutarPrediccion() {
+            const btn = document.getElementById("btnCalcular");
+            btn.disabled = true;
+            btn.textContent = "Calculando...";
+
+            const campos = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"];
+            const payload = {};
+            campos.forEach(c => {
+                payload[c] = document.getElementById(c).value;
+            });
+
+            try {
+                const resp = await fetch("/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    alert(data.error || "Error al calcular la predicción.");
+                    return;
+                }
+
+                document.getElementById("estadoInicial").classList.add("hidden");
+                document.getElementById("panelResultado").classList.remove("hidden");
+
+                document.getElementById("resProbabilidad").textContent = `${data.probabilidad}%`;
+                document.getElementById("resClase").textContent = data.etiqueta_clase;
+                document.getElementById("recAccion").textContent = data.accion;
+                document.getElementById("recDetalle").textContent = data.detalle;
+
+                const badge = document.getElementById("resBadgeNivel");
+                const barra = document.getElementById("resBarra");
+                const caja = document.getElementById("cajaRecomendacion");
+
+                barra.style.width = `${Math.min(100, Math.max(2, data.probabilidad))}%`;
+
+                if (data.color === "red") {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800";
+                    barra.className = "h-3 rounded-full transition-all duration-500 bg-red-600";
+                    caja.className = "bg-red-50 border border-red-200 p-6 rounded-xl shadow-sm space-y-2";
+                } else if (data.color === "amber") {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+                    barra.className = "h-3 rounded-full transition-all duration-500 bg-amber-500";
+                    caja.className = "bg-amber-50 border border-amber-200 p-6 rounded-xl shadow-sm space-y-2";
+                } else {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+                    barra.className = "h-3 rounded-full transition-all duration-500 bg-emerald-500";
+                    caja.className = "bg-emerald-50 border border-emerald-200 p-6 rounded-xl shadow-sm space-y-2";
+                }
+                badge.textContent = data.nivel;
+
+            } catch (err) {
+                alert("No se pudo conectar con el servidor de predicción.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Calcular Riesgo y Generar Recomendación";
+            }
+        }
+
+        document.getElementById("formPrediccion").addEventListener("submit", function (e) {
+            e.preventDefault();
+            ejecutarPrediccion();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+    "accuracy": 86.89,
+    "recall": 92.86,
+    "precision": 81.25,
+    "f1_score": 86.67,
+    "roc_auc": 95.78,
+    "matriz_confusion": {
+        "vn": 27,
+        "fp": 6,
+        "fn": 2,
+        "vp": 26
+    },
+    "cumple_criterio_exito": true,
+    "total_filas": 303,
+    "train_filas": 242,
+    "test_filas": 61,
+    "casos_prueba": {
+        "caso_bajo": {
+            "nombre": "Caso 1: Riesgo Bajo",
+            "descripcion": "Paciente joven (38 años), mujer, presión y colesterol normales, sin angina por ejercicio y buena frecuencia cardíaca máxima.",
+            "datos": {
+                "age": 38,
+                "sex": 0,
+                "cp": 2,
+                "trestbps": 115,
+                "chol": 190,
+                "fbs": 0,
+                "restecg": 0,
+                "thalach": 175,
+                "exang": 0,
+                "oldpeak": 0.0,
+                "slope": 1,
+                "ca": 0,
+                "thal": 3
+            },
+            "probabilidad_esperada": 1.45,
+            "clase_esperada": 0
+        },
+        "caso_moderado": {
+            "nombre": "Caso 2: Riesgo Moderado",
+            "descripcion": "Paciente de 56 años, hombre, colesterol y presión levemente elevados, dolor de pecho asintomático pero sin vasos obstruidos.",
+            "datos": {
+                "age": 56,
+                "sex": 1,
+                "cp": 4,
+                "trestbps": 135,
+                "chol": 240,
+                "fbs": 0,
+                "restecg": 0,
+                "thalach": 150,
+                "exang": 0,
+                "oldpeak": 1.0,
+                "slope": 2,
+                "ca": 0,
+                "thal": 3
+            },
+            "probabilidad_esperada": 47.46,
+            "clase_esperada": 0
+        },
+        "caso_alto": {
+            "nombre": "Caso 3: Riesgo Alto",
+            "descripcion": "Paciente de 65 años, hombre, presión elevada, angina por ejercicio, depresión ST pronunciada, 2 vasos comprometidos y defecto reversible en talio.",
+            "datos": {
+                "age": 65,
+                "sex": 1,
+                "cp": 4,
+                "trestbps": 160,
+                "chol": 286,
+                "fbs": 0,
+                "restecg": 2,
+                "thalach": 108,
+                "exang": 1,
+                "oldpeak": 2.6,
+                "slope": 2,
+                "ca": 2,
+                "thal": 7
+            },
+            "probabilidad_esperada": 99.81,
+            "clase_esperada": 1
+        }
+    }
+}
